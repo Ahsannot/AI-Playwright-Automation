@@ -32,7 +32,8 @@ export default defineConfig({
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-all-retries',
     screenshot: 'only-on-failure',
-    video:'retain-on-failure-and-retries'
+    video:'retain-on-failure-and-retries',
+    headless: false,
   },
 
   /* Configure projects for major browsers */
@@ -40,7 +41,7 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-    },
+    }
 
     // {
     //   name: 'firefox',
