@@ -18,7 +18,7 @@ export default defineConfig({
 
   // Shared browser settings
   use: {
-    trace: 'on-first-retry',
+    trace: 'on',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure-and-retries',
     headless: false,
