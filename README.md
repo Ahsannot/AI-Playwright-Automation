@@ -57,17 +57,23 @@ npm run format
 
 ```text
 tests/
-  example.spec.js             Existing sample test
+  framework-validation.spec.js  Framework and test-data checks
+  playwrightlab/
+    data-tables.spec.js       Data tables workflows
+  registration-form.spec.js  Registration workflows
 pages/
-  BasePage.js                 Minimal base for feature-specific Page Objects
+  BasePage.js                 Shared page base
+  DataTablesPage.js           Data tables Page Object
+  RegistrationFormPage.js     Registration form Page Object
 fixtures/
-  test-fixtures.js            Extended Playwright test with a basePage fixture
+  test-fixtures.js            Extended Playwright tests and Page Object fixtures
 test-data/
-  test-data-generator.js      Unique synthetic test IDs and user data
+  test-data-generator.js      Synthetic test IDs and user data
 ```
 
-Add feature-specific tests, Page Objects, and shared UI components as their
-workflows and reusable UI patterns are identified.
+The framework validation, data tables, and registration form tests cover the
+current project workflows. Add further feature-specific tests and Page Objects
+as new workflows are introduced.
 
 Tests can import `test` and `expect` from `fixtures/test-fixtures.js` and extend
 `BasePage` for page-specific locators and actions. Keep business assertions in
