@@ -721,13 +721,24 @@ Never weaken assertions, add arbitrary waits, increase timeouts unnecessarily or
 
 # 14. Git and Version Control
 
-- Inspect Git status before making changes.
-- Preserve existing user modifications.
-- Do not overwrite uncommitted work.
-- Use meaningful commit messages when asked to commit.
-- Never commit credentials, secrets or sensitive test data.
-- Review changed files before suggesting a commit.
-- Do not push changes without user authorisation.
+## Before starting each task
+
+- Check `git status --short --branch` before editing and preserve all existing user changes.
+- Identify the current branch and its configured upstream. Fetch the upstream before implementation and compare ahead/behind commits.
+- If the branch is behind, update it from its upstream before starting work, preserving local changes and resolving conflicts without discarding either side.
+- If the worktree has pre-existing uncommitted changes, do not overwrite, reset, stash, commit, or push them as part of the task without first establishing that they belong to the requested work. Ask the user when ownership or safe handling is unclear.
+- If there is no configured upstream, or the intended remote/branch is ambiguous, ask before choosing a destination.
+
+## After making changes
+
+- Review the complete task diff and run the relevant validation before publishing.
+- Commit only task-related changes with a meaningful message. Do not include unrelated pre-existing modifications.
+- The repository owner has requested that completed task changes be pushed to the current branch's configured upstream after validation. Treat this as standing authorization for a normal, non-force push of task-scoped commits.
+- Never force-push, skip hooks, push secrets or sensitive data, or bypass branch protection. If a push is rejected, the target branch is protected, or publishing could include unrelated work, stop and ask the user how to proceed.
+- Report the commit and push outcome accurately; never claim a push succeeded without command evidence.
+
+- Never commit credentials, secrets, generated reports, or sensitive test data.
+- Review changed files before committing.
 
 # 15. Code Quality Standards
 
@@ -738,7 +749,7 @@ Never weaken assertions, add arbitrary waits, increase timeouts unnecessarily or
 - Descriptive naming.
 - Consistent formatting.
 - ESLint and Prettier.
-- Appropriate comments.
+- English comments that document the purpose and usage of framework code (see the comment traceability rules below).
 - Maintainable Page Objects.
 - Independent tests.
 - No hardcoded credentials.
@@ -748,6 +759,19 @@ Never weaken assertions, add arbitrary waits, increase timeouts unnecessarily or
 Use test.describe() and test.step() appropriately.
 
 Follow existing naming and formatting conventions unless there is a clear reason to improve them.
+
+## Commenting and Call-Site Traceability
+
+Add clear, concise English comments whenever adding or changing automation code. Comments must explain what the code does and, where applicable, where it is used or called from:
+
+- **Page Objects and locators:** Document every locator with the UI element it identifies, the locator strategy, and the Page Object methods or tests that use it. Document dynamically constructed locators at the method that builds them.
+- **Methods and actions:** Document every method with its purpose, meaningful inputs or return value, and its callers. For user actions such as fill, check, select, click, submit, reset, or delete, identify the test/scenario that invokes the method.
+- **Fixtures:** Explain which object a fixture constructs, which built-in fixtures it depends on, and which spec files request it.
+- **Tests and test cases:** Add a brief comment identifying the fixtures and main Page Object actions used, plus the behavior or outcome being verified. Keep detailed business assertions in the test itself.
+- **Helpers and data objects:** Explain generated fields, defaults, overrides, and relevant consumers when those details are not obvious.
+- **Configuration and CI:** Explain non-obvious configuration groups, browser projects, and workflow steps, including their effect on test execution.
+- Keep comments synchronized with method/locator names and call sites when code changes. Prefer explaining intent and relationships over restating syntax or obvious statements.
+- Do not add comments to generated reports, dependencies, or every trivial line. JSON does not support comments; document JSON configuration purpose in the README instead.
 
 # 16. AI Agent Rules and Permissions
 
@@ -774,7 +798,7 @@ Obtain approval before:
 - Changing production data.
 - Executing destructive operations.
 - Skipping or removing existing test coverage.
-- Committing or pushing code when not explicitly authorised.
+- Committing or pushing unrelated changes, using a different/ambiguous destination, or bypassing the safe-push rules in Section 14.
 
 Additional requirements:
 
