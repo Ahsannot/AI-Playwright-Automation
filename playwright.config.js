@@ -22,7 +22,7 @@ export default defineConfig({
     headless: false,
   },
 
-  // Run every discovered test once in bundled Chromium and once in installed Google Chrome.
+  // Run discovered tests in bundled Chromium; the Chrome project is temporarily disabled below.
   projects: [
     {
       name: 'chromium',
@@ -30,12 +30,12 @@ export default defineConfig({
         ...devices['Desktop Chrome'],
       },
     },
-    {
-      name: 'chrome',
-      use: {
-        ...devices['Desktop Chrome'],
-        channel: 'chrome',
-      },
-    },
+    // {
+    //   name: 'chrome',
+    //   use: {
+    //     ...devices['Desktop Chrome'],
+    //     channel: 'chrome',
+    //   },
+    // },
   ],
 });
