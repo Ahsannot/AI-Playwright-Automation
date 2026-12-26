@@ -5,11 +5,11 @@ export default defineConfig({
   // Playwright discovers spec files under this directory.
   testDir: './tests',
 
-  // Keep tests in file order; CI forbids focused tests, retries failures, and uses one worker.
+  // Keep tests in file order and use one worker; CI also forbids focused tests and retries failures.
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: 1,
 
   // Generate the HTML report after the run.
   reporter: 'html',
