@@ -1,7 +1,9 @@
 import { expect, test } from '../fixtures/test-fixtures.js';
 import { createSyntheticUser, createUniqueTestId } from '../test-data/test-data-generator.js';
 
+// Tests framework plumbing and data helpers without navigating to the practice application.
 test.describe('Framework validation', () => {
+  // Requests the basePage fixture and checks it wraps the same built-in page fixture.
   test('custom fixture exposes the current browser page through BasePage', async ({
     page,
     basePage,
@@ -15,6 +17,7 @@ test.describe('Framework validation', () => {
     await expect(page).toHaveURL('about:blank');
   });
 
+  // Calls both generators without seeds and checks their generated values differ.
   test('test-data generators produce distinct values by default', () => {
     // Arrange: No seed is supplied, so generators create fresh UUID-based values.
     // Act: Generate independent IDs and synthetic users.
@@ -30,6 +33,7 @@ test.describe('Framework validation', () => {
     expect(firstUser.email).not.toBe(secondUser.email);
   });
 
+  // Calls both generators with fixed seeds and checks their results are reproducible.
   test('a fixed seed produces reproducible test data', () => {
     // Arrange: Use the same fixed seed and prefix for each generation.
     const seed = 'framework-validation-seed';

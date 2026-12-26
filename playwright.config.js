@@ -1,22 +1,20 @@
-
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
-
-  // Test location
+  // Playwright discovers spec files under this directory.
   testDir: './tests',
 
-  // Execution settings
+  // Keep tests in file order; CI forbids focused tests, retries failures, and uses one worker.
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
 
-  // Reporting
+  // Generate the HTML report after the run.
   reporter: 'html',
 
-  // Shared browser settings
+  // These options apply to every configured browser project.
   use: {
     trace: 'on',
     screenshot: 'only-on-failure',
@@ -24,21 +22,20 @@ export default defineConfig({
     headless: false,
   },
 
-  // Browser configurations
+  // Run every discovered test once in bundled Chromium and once in installed Google Chrome.
   projects: [
-  {
-    name: 'chromium',
-    use: {
-      ...devices['Desktop Chrome'],
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+      },
     },
-  },
-  {
-    name: 'chrome',
-    use: {
-      ...devices['Desktop Chrome'],
-      channel: 'chrome',
+    {
+      name: 'chrome',
+      use: {
+        ...devices['Desktop Chrome'],
+        channel: 'chrome',
+      },
     },
-  },
-],
-
+  ],
 });

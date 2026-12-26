@@ -1,10 +1,13 @@
 import { expect, test } from '../fixtures/test-fixtures.js';
 import { createSyntheticUser } from '../test-data/test-data-generator.js';
 
+// Both registration tests navigate to this external practice page.
 const registrationUrl = 'https://playwrightlab.github.io/index.html';
 
+// Build common valid data, then let individual boundary tests replace selected values.
 function createValidRegistration(overrides = {}) {
   return {
+    // Generate related unique identity fields; remaining values are reusable test defaults.
     ...createSyntheticUser(),
     password: 'PlaywrightPass123',
     phone: '+1 (555) 010-1234',
@@ -18,6 +21,7 @@ function createValidRegistration(overrides = {}) {
 }
 
 test.describe('Registration form', () => {
+  // Uses completeRegistration() and submit(); verifies the success-message locator.
   test('registers a user with valid required and optional data', async ({
     registrationFormPage,
     page,
@@ -35,6 +39,7 @@ test.describe('Registration form', () => {
     await expect(registrationFormPage.successMessage).toBeVisible();
   });
 
+  // Uses submit() without filling fields; verifies each required-field error locator.
   test('shows validation messages when required fields are empty', async ({
     registrationFormPage,
     page,
@@ -57,6 +62,7 @@ test.describe('Registration form', () => {
     }
   });
 
+  // Uses fillRequiredFields(), check(), and submit(); verifies the short-password error.
   test('rejects a password shorter than eight characters', async ({
     registrationFormPage,
     page,
@@ -81,6 +87,7 @@ test.describe('Registration form', () => {
     );
   });
 
+  // Overrides name/password, then verifies completeRegistration() is accepted by the form.
   test('accepts a 50-character name and the eight-character password minimum', async ({
     registrationFormPage,
     page,
@@ -101,6 +108,7 @@ test.describe('Registration form', () => {
     await expect(registrationFormPage.successMessage).toBeVisible();
   });
 
+  // Uses fillField() directly; verifies the name input enforces its 50-character limit.
   test('truncates names longer than the 50-character limit', async ({
     registrationFormPage,
     page,
@@ -116,6 +124,7 @@ test.describe('Registration form', () => {
     await expect(registrationFormPage.fullNameInput).toHaveValue('A'.repeat(50));
   });
 
+  // Uses fillRequiredFields(), check(), and submit(); verifies the browser rejects malformed email.
   test('keeps malformed email addresses invalid', async ({ registrationFormPage, page }) => {
     // Arrange
     await page.goto(registrationUrl);
@@ -134,6 +143,7 @@ test.describe('Registration form', () => {
     expect(await registrationFormPage.isEmailValid()).toBe(false);
   });
 
+  // Uses fillRequiredFields(), check(), and reset(); verifies fields and checkbox are cleared.
   test('resets entered values', async ({ registrationFormPage, page }) => {
     // Arrange
     await page.goto(registrationUrl);
@@ -162,6 +172,7 @@ test.describe('Registration form', () => {
     await expect(registrationFormPage.termsCheckbox).not.toBeChecked();
   });
 
+  // Uses fillField() and togglePasswordVisibility(); verifies type changes but value stays fixed.
   test('toggles password visibility without changing the value', async ({
     registrationFormPage,
     page,

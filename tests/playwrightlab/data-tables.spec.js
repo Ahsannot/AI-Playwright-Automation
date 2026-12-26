@@ -1,9 +1,12 @@
 import { expect, test } from '../../fixtures/test-fixtures.js';
 import { createSyntheticUser } from '../../test-data/test-data-generator.js';
 
+// All data-table scenarios use the same external PlaywrightLab practice page.
 const practiceArenaUrl = 'https://playwrightlab.github.io/index.html';
 
+// Each test requests dataTablesPage from the fixture and asserts user-visible table behavior.
 test.describe('PlayLab data tables', () => {
+  // Calls getUserRecord(), searchUsers(), getVisibleUserColumnValues(), and getPaginationSummary().
   test('searches for a user by name', async ({ dataTablesPage, page }) => {
     // Arrange
     await page.goto(practiceArenaUrl);
@@ -17,6 +20,7 @@ test.describe('PlayLab data tables', () => {
     expect(await dataTablesPage.getPaginationSummary()).toBe('Showing 1-1 of 1 entries');
   });
 
+  // Uses generated email data and verifies the table reports no matching record.
   test('shows an empty result for a generated user that is not in the table', async ({
     dataTablesPage,
     page,
@@ -33,6 +37,7 @@ test.describe('PlayLab data tables', () => {
     expect(await dataTablesPage.getPaginationSummary()).toBe('Showing 1-0 of 0 entries');
   });
 
+  // Calls filterUsersByRole() and checks every displayed role value.
   test('filters the user table by role', async ({ dataTablesPage, page }) => {
     // Arrange
     await page.goto(practiceArenaUrl);
@@ -46,6 +51,7 @@ test.describe('PlayLab data tables', () => {
     expect(roles.every((role) => role === 'admin')).toBe(true);
   });
 
+  // Calls setRowsPerPage() and sortUsersByName() to verify both sort directions.
   test('sorts all users by name in ascending and descending order', async ({
     dataTablesPage,
     page,
@@ -70,6 +76,7 @@ test.describe('PlayLab data tables', () => {
     );
   });
 
+  // Calls page-size/navigation methods and verifies row counts, summaries, and button states.
   test('handles page-size boundaries and navigation to the last page', async ({
     dataTablesPage,
     page,
@@ -99,6 +106,7 @@ test.describe('PlayLab data tables', () => {
     expect(await dataTablesPage.isNextPageDisabled()).toBe(true);
   });
 
+  // Calls getUserRecord() and openEditDialog(), then checks the dialog's field locators.
   test('opens the selected user in the edit dialog with its current values', async ({
     dataTablesPage,
     page,
@@ -117,6 +125,7 @@ test.describe('PlayLab data tables', () => {
     await expect(dataTablesPage.editEmailInput).toHaveValue(user.email);
   });
 
+  // Calls deleteUser() and verifies the visible rows and summary reflect the deletion.
   test('deletes a user and updates the total row count', async ({ dataTablesPage, page }) => {
     // Arrange
     await page.goto(practiceArenaUrl);
@@ -130,6 +139,7 @@ test.describe('PlayLab data tables', () => {
     expect(await dataTablesPage.getPaginationSummary()).toBe('Showing 1-5 of 14 entries');
   });
 
+  // Calls the inline price editor and its getters to verify the calculated total.
   test('recalculates the inline row total after editing its price', async ({
     dataTablesPage,
     page,
@@ -145,6 +155,7 @@ test.describe('PlayLab data tables', () => {
     expect(await dataTablesPage.getFirstProductTotal()).toBe('$2,500');
   });
 
+  // Calls the inline quantity editor and getters to verify the zero-quantity total.
   test('recalculates the inline row total for zero quantity', async ({ dataTablesPage, page }) => {
     // Arrange
     await page.goto(practiceArenaUrl);
@@ -157,6 +168,7 @@ test.describe('PlayLab data tables', () => {
     expect(await dataTablesPage.getFirstProductTotal()).toBe('$0');
   });
 
+  // Calls getDynamicFruitTableData() and checks the observed headers and row count.
   test('shows the dynamic fruit table with its observed columns and rows', async ({
     dataTablesPage,
     page,
