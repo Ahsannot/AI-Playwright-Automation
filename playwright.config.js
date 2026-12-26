@@ -9,7 +9,12 @@ export default defineConfig({
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
+
+  // Ab local aur CI dono mein tests 1 worker par chalenge.
   workers: 1,
+
+  // CI environment mein 1 worker, lekin local machine par undefined—to Playwright apne default se 3 workers chala raha tha
+  // workers: process.env.CI ? 1 : undefined,
 
   // Generate the HTML report after the run.
   reporter: 'html',
