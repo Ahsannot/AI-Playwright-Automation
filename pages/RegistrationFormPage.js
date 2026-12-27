@@ -2,27 +2,37 @@ import { BasePage } from './BasePage.js';
 
 // Encapsulate registration-form locators and actions used by registration-form.spec.js.
 export class RegistrationFormPage extends BasePage {
+
   // Build form locators from the browser tab supplied by the registrationFormPage fixture.
   constructor(page) {
+
     // Store the fixture-provided browser tab on the shared BasePage parent.
     super(page);
 
     // Root locator used to scope all form-control locators below.
     this.form = page.getByTestId('registration-form');
+
     // Name input used by fillRequiredFields() and the name-boundary tests.
     this.fullNameInput = this.form.getByLabel('Full Name *');
+
     // Email input used by fillRequiredFields(), reset, and email-validation tests.
     this.emailInput = this.form.getByLabel('Email Address *');
+
     // Password input used by fillRequiredFields(), reset, and password-visibility tests.
     this.passwordInput = this.form.getByLabel('Password *');
+
     // Optional phone input filled by completeRegistration() when phone data is supplied.
     this.phoneInput = this.form.getByLabel('Phone Number');
+
     // Optional birth-date input filled by completeRegistration() when a date is supplied.
     this.dateOfBirthInput = this.form.getByLabel('Date of Birth');
+
     // Optional country dropdown selected by completeRegistration() when a country is supplied.
     this.countrySelect = this.form.getByLabel('Country');
+
     // Optional biography input filled by completeRegistration() when bio data is supplied.
     this.bioInput = this.form.getByLabel('Bio');
+
     // Terms checkbox checked by completeRegistration() and inspected by validation/reset tests.
     this.termsCheckbox = this.form.getByLabel('I agree to the Terms & Conditions');
 
@@ -30,19 +40,25 @@ export class RegistrationFormPage extends BasePage {
     this.passwordVisibilityButton = this.form.getByRole('button', {
       name: 'Toggle password visibility',
     });
+
     // Submit control clicked by submit(); used throughout registration-form.spec.js.
     this.registerButton = this.form.getByRole('button', { name: 'Register' });
+
     // Reset control clicked by reset(); used by the reset scenario.
     this.resetButton = this.form.getByRole('button', { name: 'Reset' });
 
     // Name validation feedback asserted by the empty-required-fields test.
     this.nameError = page.getByTestId('error-fullname');
+
     // Email validation feedback asserted by the empty-required-fields test.
     this.emailError = page.getByTestId('error-email');
+
     // Password validation feedback asserted by empty and short-password tests.
     this.passwordError = page.getByTestId('error-password');
+
     // Terms validation feedback asserted by the empty-required-fields test.
     this.termsError = page.getByTestId('error-terms');
+    
     // Success feedback asserted by valid and boundary registration tests.
     this.successMessage = page.getByTestId('form-success');
   }
