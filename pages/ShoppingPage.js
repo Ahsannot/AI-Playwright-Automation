@@ -39,7 +39,7 @@ constructor(page) {
     this.shoppingCartItems = this.shoppingCartContainer.getByTestId('shop-cart-item');
 
     // Get all Shopping cart items in the Shopping cart list
-    this.productCards = this.productsContainer.getByTestId(/^cart-item-/);
+    this.productCards = this.shoppingCartContainer.getByTestId(/^cart-item-/);
     
     this.CheckoutButton = page.getByRole('button', {
         name: 'Proceed to Checkout',
@@ -121,7 +121,7 @@ constructor(page) {
     await this.center(addToCartButton);
     await addToCartButton.click();
 
-    
+
 }
 
 }
