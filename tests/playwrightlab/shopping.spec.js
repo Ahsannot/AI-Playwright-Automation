@@ -26,13 +26,14 @@ test.describe('Get Coupon', () => {
     // Act
     // Scrolls and centers the coupon before checking it.
     await shoppingPage.couponVisibility();
-    await shoppingPage.getCoupon();
+    const couponText = await shoppingPage.getCoupon();
     const couponCode = await shoppingPage.getCouponCode();
 
     // Assert
     await expect(shoppingPage.coupon).toBeVisible();
-    await expect(shoppingPage.coupon).toHaveText('FIRST500 — ₹500 off on your first order');
-    await expect(couponCode).toBe('FIRST500');
+    await expect(shoppingPage.coupon).toBeVisible();
+    expect(couponText).toBe('FIRST500 — ₹500 off on your first order');
+    expect(couponCode).toBe('FIRST500');
     });
 
 });

@@ -20,6 +20,9 @@ constructor(page) {
     // Coupon locator used to verify visibility and text.
     this.coupon = page.getByTestId('coupon-chip-FIRST500');
 
+    // Coupon code locator used to verify the coupon code text.
+    this.couponCode = this.coupon.locator('.coupon-code');
+
     // Get Shopping products container; used to scope product cards.
     this.productsContainer = page.getByTestId('shop-products');
 
