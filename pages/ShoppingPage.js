@@ -17,7 +17,10 @@ constructor(page) {
         exact: true,
     });
 
+    // Coupon locator used to verify visibility and text.
     this.coupon = page.getByTestId('coupon-chip-FIRST500');
+
+    
 }
 
 
@@ -52,15 +55,18 @@ constructor(page) {
     await this.center(this.shoppingHeading);
     }
 
+    // Coupon visibility; called by the Get Coupon scenario.
     async couponVisibility() {
     await this.center(this.coupon);
     }
 
+    // Get Coupon code; called by the Get Coupon scenario.
     async getCoupon() {
     await this.center(this.coupon);
     return await this.coupon.textContent();
     }
 
+    // Get Coupon code; called by the  getCouponCode scenario.
     async getCouponCode() {
     await this.center(this.couponCode);
     return (await this.couponCode.innerText()).trim();
