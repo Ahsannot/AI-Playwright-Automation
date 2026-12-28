@@ -28,6 +28,23 @@ constructor(page) {
 
     // Get all product cards in the Shop Products list
     this.productCards = this.productsContainer.getByTestId(/^product-/);
+
+    // Get Shopping cart container; used to scope cart items.
+    this.shoppingCartContainer = page.getByTestId('shop-cart-panel');
+
+    // Get the Shopping cart item count badge in the Shopping cart header
+    this.shoppingCartCount = this.shoppingCartContainer.getByTestId('shop-cart-count');
+
+    // Get all Shopping cart items in the Shopping cart list
+    this.shoppingCartItems = this.shoppingCartContainer.getByTestId('shop-cart-item');
+
+    // Get all Shopping cart items in the Shopping cart list
+    this.productCards = this.productsContainer.getByTestId(/^cart-item-/);
+    
+    this.CheckoutButton = page.getByRole('button', {
+        name: 'Proceed to Checkout',
+        exact: true,
+    });
 }
 
 
@@ -103,6 +120,8 @@ constructor(page) {
     // Center the button in the viewport before clicking it to avoid potential click interception issues.
     await this.center(addToCartButton);
     await addToCartButton.click();
+
+    
 }
 
 }

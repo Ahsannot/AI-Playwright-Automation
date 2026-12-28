@@ -51,6 +51,9 @@ test.describe('Get Product Names', () => {
     // Assert
     await expect(productNames).toContain(selectedProduct);
     await shoppingPage.addProductToCart(selectedProduct);
+    console.log('selectedProduct:' +selectedProduct+ 'Product added to cart successfully.');
+
     });
+
 
 });
