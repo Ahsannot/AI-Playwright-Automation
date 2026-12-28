@@ -15,8 +15,15 @@ constructor(page) {
         name: 'Shopping',
         level: 2,
         exact: true,
-        });
+    });
+
+    this.coupon = page.getByTestId('coupon-chip-FIRST500');
 }
+
+
+
+// --------------------Actions------------------------
+
 
 // Shared helper called by form actions and tests before interacting with or inspecting elements.
     async center(locator) {
@@ -43,6 +50,20 @@ constructor(page) {
     // Shopping Title visibility; called by the Shopping scenario.
     async shoppingTitle() {
     await this.center(this.shoppingHeading);
+    }
+
+    async couponVisibility() {
+    await this.center(this.coupon);
+    }
+
+    async getCoupon() {
+    await this.center(this.coupon);
+    return await this.coupon.textContent();
+    }
+
+    async getCouponCode() {
+    await this.center(this.couponCode);
+    return (await this.couponCode.innerText()).trim();
     }
 
 }
