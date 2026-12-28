@@ -36,3 +36,20 @@ test.describe('Get Coupon', () => {
     });
 
 });
+
+test.describe('Get Product Names', () => {
+    test('shows the product names', async ({ shoppingPage, page }) => {
+    // Arrange
+    await page.goto(shoppingUrl);
+
+    // Act
+    // Scrolls and centers the coupon before checking it.
+    const productNames = await shoppingPage.getProductNames();
+    const selectedProduct = 'Seiko Presage Cocktail Time';
+
+    // Assert
+    await expect(productNames).toContain(selectedProduct);
+    await shoppingPage.addProductToCart(selectedProduct);
+    });
+
+});

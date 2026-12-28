@@ -20,7 +20,11 @@ constructor(page) {
     // Coupon locator used to verify visibility and text.
     this.coupon = page.getByTestId('coupon-chip-FIRST500');
 
-    
+    // Get Shopping products container; used to scope product cards.
+    this.productsContainer = page.getByTestId('shop-products');
+
+    // Get all product cards in the Shop Products list
+    this.productCards = this.productsContainer.getByTestId(/^product-/);
 }
 
 
@@ -71,5 +75,31 @@ constructor(page) {
     await this.center(this.couponCode);
     return (await this.couponCode.innerText()).trim();
     }
+
+    // Get Product Names; called by the Get Product Names scenario.
+    async getProductNames() {
+    const headings = this.productCards.getByRole('heading', { level: 4 });
+    return (await headings.allTextContents()).map((name) => name.trim());
+    }
+
+    // Add Product to Cart; called by the Add Product to Cart scenario.
+    async addProductToCart(productName) {
+    const productCard = this.productCards.filter({
+        has: this.page.getByRole('heading', {
+        name: productName,
+        exact: true,
+        }),
+    });
+
+    // Get the "Add to Cart" button within the product card and click it.
+    const addToCartButton = productCard.getByRole('button', {
+        name: 'Add to Cart',
+        exact: true,
+    });
+
+    // Center the button in the viewport before clicking it to avoid potential click interception issues.
+    await this.center(addToCartButton);
+    await addToCartButton.click();
+}
 
 }
