@@ -39,8 +39,9 @@ constructor(page) {
     this.shoppingCartItems = this.shoppingCartContainer.getByTestId('shop-cart-item');
 
     // Get all Shopping cart items in the Shopping cart list
-    this.cartItemsCount = this.shoppingCartContainer.getByTestId(/^cart-item-/);
+    this.cartItemsCount = this.shoppingCartContainer.locator('.shop-cart-item-name');
     
+    // Get the Checkout button in the Shopping cart list
     this.CheckoutButton = page.getByRole('button', {
         name: 'Proceed to Checkout',
         exact: true,
@@ -120,8 +121,33 @@ constructor(page) {
     // Center the button in the viewport before clicking it to avoid potential click interception issues.
     await this.center(addToCartButton);
     await addToCartButton.click();
+    }
 
+    // Shopping Cart visibility; called by the Shopping Cart scenario.
+    async shoppingCartVisibility() {
+    await this.center(this.shoppingCartContainer);
+    }
+    // Get Shopping Cart Count; called by the Shopping Cart scenario.
+    async getShoppingCartCount() {
+    await this.center(this.shoppingCartCount);
+    return (await this.shoppingCartCount.innerText()).trim();
+    }
 
-}
+    // Get Shopping Cart Items; called by the Shopping Cart scenario.
+    async shoppingCartItems() {
+    await this.center(this.shoppingCartItems);
+    return (await this.shoppingCartItems.allTextContents()).map((name) => name.trim());
+    }
 
+    // Get Shopping Cart Items Count; called by the Shopping Cart scenario.
+    async getCartItemsCount() {
+    await this.center(this.cartItemsCount);
+    return (await this.cartItemsCount.allTextContents()).map((name) => name.trim());
+    }
+    
+    // Click Checkout Button; called by the Shopping Cart scenario.
+    async clickCheckoutButton() {
+    await this.center(this.CheckoutButton);
+    await this.CheckoutButton.click();
+    }
 }

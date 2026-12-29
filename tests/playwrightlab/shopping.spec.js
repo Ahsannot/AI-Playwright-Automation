@@ -55,5 +55,27 @@ test.describe('Get Product Names', () => {
 
     });
 
+    test.describe('Shopping Cart', () => {
+    test('shows the shopping cart', async ({ shoppingPage, page }) => {
+    // Arrange
+    await page.goto(shoppingUrl);
 
+    // Act
+    // Scrolls and centers the shopping cart before checking it.
+    await shoppingPage.shoppingCartVisibility();
+    const cartCount = await shoppingPage.getShoppingCartCount();
+    const cartItems = await shoppingPage.shoppingCartItems();
+    const cartItemNames = await shoppingPage.getCartItemsCount();
+    const totalAddedProduct = cartItemNames.length;
+    // Assert
+    await expect(shoppingPage.shoppingCartContainer).toBeVisible();
+    await expect(cartCount).toBe('1');
+    await expect(cartItems).toHaveLength(1);
+    await expect(totalAddedProduct).toBe(1);
+    console.log('Total products added to cart: ' + totalAddedProduct);
+    console.log('Cart item names: ' + cartItemNames.join(', '));
+    await shoppingPage.clickCheckoutButton();
+    console.log('Clicked on Proceed to Checkout button successfully.');
+    });
+    });
 });
