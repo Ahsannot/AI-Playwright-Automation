@@ -4,63 +4,39 @@ import { expect, test } from '../../fixtures/test-fixtures.js';
 const shoppingUrl = 'https://playwrightlab.github.io/index.html';
 
 test.describe('Shopping', () => {
-    test('shows the Shopping heading', async ({ shoppingPage, page }) => {
-    // Arrange
-    await page.goto(shoppingUrl);
+    test('completes the Shopping workflow', async ({ shoppingPage, page }) => {
+        // Arrange: Open the practice page and prepare the selected product and coupon data.
+        await page.goto(shoppingUrl);
+        const selectedProduct = 'Seiko Presage Cocktail Time';
+        const expectedCouponText = 'FIRST500 — ₹500 off on your first order';
+        const expectedCouponCode = 'FIRST500';
 
-    // Act
-    // Scrolls and centers the heading before checking it.
-    await shoppingPage.shoppingTitle();
+        // Act: Navigate to the Shopping section and collect its visible information.
+        await shoppingPage.shoppingTitle();
+        await shoppingPage.couponVisibility();
+        const couponText = await shoppingPage.getCoupon();
+        const couponCode = await shoppingPage.getCouponCode();
+        const productNames = await shoppingPage.getProductNames();
 
-    // Assert
-    await expect(shoppingPage.shoppingHeading).toBeVisible();
-    });
+        // Assert: Verify the Shopping heading, coupon, and selected product.
+        await expect(shoppingPage.shoppingHeading).toBeVisible();
+        await expect(shoppingPage.coupon).toBeVisible();
+        expect(couponText).toBe(expectedCouponText);
+        expect(couponCode).toBe(expectedCouponCode);
+        await expect(productNames).toContain(selectedProduct);
 
-});
+        // Act: Add the selected product to the Shopping cart.
+        await shoppingPage.addProductToCart(selectedProduct);
 
-test.describe('Get Coupon', () => {
-    test('shows the coupon', async ({ shoppingPage, page }) => {
-    // Arrange
-    await page.goto(shoppingUrl);
+        // Assert: Verify the cart count and selected item.
+        await expect(shoppingPage.shoppingCartContainer).toBeVisible();
+        await expect(shoppingPage.shoppingCartCount).toHaveText('1');
 
-    // Act
-    // Scrolls and centers the coupon before checking it.
-    await shoppingPage.couponVisibility();
-    const couponText = await shoppingPage.getCoupon();
-    const couponCode = await shoppingPage.getCouponCode();
+        const cartItemNames = await shoppingPage.getShoppingCartItemNames();
+        await expect(cartItemNames).toHaveLength(1);
+        await expect(cartItemNames).toContain(selectedProduct);
 
-    // Assert
-    await expect(shoppingPage.coupon).toBeVisible();
-    await expect(shoppingPage.coupon).toBeVisible();
-    expect(couponText).toBe('FIRST500 — ₹500 off on your first order');
-    expect(couponCode).toBe('FIRST500');
-    });
-
-});
-
-test.describe('Get Product Names', () => {
-    test('shows the product names', async ({ shoppingPage, page }) => {
-    // Arrange
-    await page.goto(shoppingUrl);
-
-    const productNames = await shoppingPage.getProductNames();
-    const selectedProduct = 'Seiko Presage Cocktail Time';
-
-    // Assert
-    await expect(productNames).toContain(selectedProduct);
-
-    // Act
-    await shoppingPage.addProductToCart(selectedProduct);
-
-    // Assert cart state after the UI update.
-    await expect(shoppingPage.shoppingCartContainer).toBeVisible();
-    await expect(shoppingPage.shoppingCartCount).toHaveText('1');
-
-    const cartItemNames = await shoppingPage.getShoppingCartItemNames();
-    await expect(cartItemNames).toHaveLength(1);
-    await expect(cartItemNames).toContain(selectedProduct);
-
-    // Act
-    await shoppingPage.clickCheckoutButton();
+        // Act: Continue to checkout after the cart behavior has been verified.
+        await shoppingPage.clickCheckoutButton();
     });
 });

@@ -43,6 +43,7 @@ constructor(page) {
         name: 'Proceed to Checkout',
         exact: true,
     });
+
 }
 
 
