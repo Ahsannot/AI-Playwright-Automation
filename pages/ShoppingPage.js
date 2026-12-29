@@ -37,12 +37,16 @@ constructor(page) {
 
     // Get dynamically rendered Shopping cart items; each item has a cart-item-* test ID.
     this.shoppingCartItems = this.shoppingCartContainer.getByTestId(/^cart-item-/);
+
+    // Coupon input, apply action, and application feedback inside the Shopping cart.
+    this.couponInput = this.shoppingCartContainer.getByTestId('shop-coupon-input');
+    this.applyCouponButton = this.shoppingCartContainer.getByTestId('shop-apply-coupon');
+    this.couponMessage = this.shoppingCartContainer.getByTestId('shop-coupon-msg');
+    this.discount = this.shoppingCartContainer.getByTestId('shop-discount');
+    this.total = this.shoppingCartContainer.getByTestId('shop-total');
     
     // Get the Checkout button in the Shopping cart list
-    this.CheckoutButton = page.getByRole('button', {
-        name: 'Proceed to Checkout',
-        exact: true,
-    });
+    this.CheckoutButton = this.shoppingCartContainer.getByTestId('shop-checkout-btn');
 
 }
 
@@ -138,6 +142,15 @@ constructor(page) {
         .locator('.shop-cart-item-name')
         .allTextContents())
         .map((name) => name.trim());
+    }
+
+    // Apply a coupon code and wait for the cart to show its result.
+    async applyCoupon(couponCode) {
+    await this.center(this.couponInput);
+    await this.couponInput.fill(couponCode);
+    await this.center(this.applyCouponButton);
+    await this.applyCouponButton.click();
+    await this.couponMessage.waitFor({ state: 'visible' });
     }
     
     // Click Checkout Button; called by the Shopping Cart scenario.
