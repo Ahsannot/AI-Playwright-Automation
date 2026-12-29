@@ -23,7 +23,7 @@ export default defineConfig({
   use: {
     trace: 'on',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure-and-retries',
+    video: 'on',
     headless: false,
   },
 
