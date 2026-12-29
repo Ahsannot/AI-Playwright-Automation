@@ -48,6 +48,35 @@ constructor(page) {
     // Get the Checkout button in the Shopping cart list
     this.CheckoutButton = this.shoppingCartContainer.getByTestId('shop-checkout-btn');
 
+    // Get the Checkout overlay and modal that appear after clicking the Checkout button
+    this.checkoutOverlay = page.getByTestId('shop-checkout-overlay');
+
+    // Get the Checkout modal that appears after clicking the Checkout button
+    this.checkoutModal = page.getByTestId('shop-checkout-modal');
+
+    // Shipping-address step locators in the Shopping checkout modal.
+    this.checkoutModal = page.getByTestId('shop-checkout-modal');
+    this.checkoutAddressStep = page.getByTestId('shop-step-address');
+    this.fullNameInput = page.getByTestId('shop-fullname');
+    this.addressInput = page.getByTestId('shop-address');
+    this.cityInput = page.getByTestId('shop-city');
+    this.pincodeInput = page.getByTestId('shop-pincode');
+    this.phoneInput = page.getByTestId('shop-phone');
+    this.continueToPaymentButton = page.getByTestId('shop-to-payment');
+    
+    // Payment-step locators in the Shopping checkout modal.
+    this.paymentStep = page.getByTestId('shop-step-payment');
+    this.cardPaymentOption = page.getByTestId('pay-option-card');
+    this.upiPaymentOption = page.getByTestId('pay-option-upi');
+    this.codPaymentOption = page.getByTestId('pay-option-cod');
+    this.cardFields = page.getByTestId('shop-card-fields');
+    this.cardNumberInput = page.getByTestId('shop-card-number');
+    this.cardExpiryInput = page.getByTestId('shop-card-expiry');
+    this.cardCvvInput = page.getByTestId('shop-card-cvv');
+    this.upiField = page.getByTestId('shop-upi-field');
+    this.upiIdInput = page.getByTestId('shop-upi-id');
+    this.backToAddressButton = page.getByTestId('shop-back-address');
+    this.placeOrderButton = page.getByTestId('shop-place-order');
 }
 
 
@@ -157,5 +186,71 @@ constructor(page) {
     async clickCheckoutButton() {
     await this.center(this.CheckoutButton);
     await this.CheckoutButton.click();
+    }
+
+    // Fill the shipping-address step; the test controls the Continue to Payment action.
+    async fillShippingAddress(shippingAddress) {
+    await this.center(this.checkoutAddressStep);
+    await this.fullNameInput.fill(shippingAddress.fullName);
+    await this.addressInput.fill(shippingAddress.address);
+    await this.cityInput.fill(shippingAddress.city);
+    await this.pincodeInput.fill(shippingAddress.pincode);
+    await this.phoneInput.fill(shippingAddress.phone);
+    }
+
+    // Continue to the payment step after shipping-address validation.
+    async continueToPayment() {
+    await this.continueToPaymentButton.scrollIntoViewIfNeeded();
+    await this.continueToPaymentButton.click();
+    }
+
+    async checkoutOverlayVisibility() {
+    await this.center(this.checkoutOverlay);
+    }
+
+    async checkoutModalVisibility() {
+    await this.center(this.checkoutModal);
+    }
+
+    // Select a payment method and expose only the fields for that method.
+    async selectPaymentMethod(method) {
+    const paymentOptions = {
+        card: this.cardPaymentOption,
+        upi: this.upiPaymentOption,
+        cod: this.codPaymentOption,
+    };
+
+    const option = paymentOptions[method];
+    if (!option) {
+        throw new Error(`Unsupported payment method: ${method}`);
+    }
+
+    await option.locator('input[type="radio"]').check();
+    }
+
+    // Fill reusable card-payment details in the payment step.
+    async fillCardPayment(cardPayment) {
+    await this.center(this.cardNumberInput);
+    await this.cardNumberInput.fill(cardPayment.cardNumber);
+    await this.cardExpiryInput.fill(cardPayment.expiry);
+    await this.cardCvvInput.fill(cardPayment.cvv);
+    }
+
+    // Fill the UPI payment details when UPI is selected.
+    async fillUpiPayment(upiId) {
+    await this.center(this.upiIdInput);
+    await this.upiIdInput.fill(upiId);
+    }
+
+    // Return to the shipping-address step.
+    async backToAddress() {
+    await this.center(this.backToAddressButton);
+    await this.backToAddressButton.click();
+    }
+
+    // Place the order after payment details are verified.
+    async placeOrder() {
+    await this.placeOrderButton.scrollIntoViewIfNeeded();
+    await this.placeOrderButton.click();
     }
 }

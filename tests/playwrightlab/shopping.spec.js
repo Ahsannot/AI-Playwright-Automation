@@ -13,6 +13,18 @@ test.describe('Shopping', () => {
         ];
         const expectedCouponText = 'FIRST500 — ₹500 off on your first order';
         const expectedCouponCode = 'FIRST500';
+        const shippingAddress = {
+            fullName: 'John Doe',
+            address: '123 Main Street, Apt 4B',
+            city: 'Mumbai',
+            pincode: '400001',
+            phone: '+91 98765 43210',
+        };
+        const cardPayment = {
+            cardNumber: '4111 1111 1111 1111',
+            expiry: '12/30',
+            cvv: '123',
+        };
 
         // Act: Navigate to the Shopping section and collect its visible information.
         await shoppingPage.shoppingTitle();
@@ -58,5 +70,39 @@ test.describe('Shopping', () => {
 
         // Act: Continue to checkout after cart and coupon behavior are verified.
         await shoppingPage.clickCheckoutButton();
+
+        // Assert: Verify the checkout modal and shipping-address step.
+        await expect(shoppingPage.checkoutOverlay).toBeVisible();
+        await expect(shoppingPage.checkoutModal).toBeVisible();
+        await expect(shoppingPage.checkoutAddressStep).toBeVisible();
+
+        // Act: Fill all shipping-address inputs.
+        await shoppingPage.fillShippingAddress(shippingAddress);
+
+        // Assert: Verify every entered shipping-address value.
+        await expect(shoppingPage.fullNameInput).toHaveValue(shippingAddress.fullName);
+        await expect(shoppingPage.addressInput).toHaveValue(shippingAddress.address);
+        await expect(shoppingPage.cityInput).toHaveValue(shippingAddress.city);
+        await expect(shoppingPage.pincodeInput).toHaveValue(shippingAddress.pincode);
+        await expect(shoppingPage.phoneInput).toHaveValue(shippingAddress.phone);
+
+        // Act: Continue to the payment step.
+        await shoppingPage.continueToPayment();
+
+        // Assert: Verify the card payment step and default payment method.
+        await expect(shoppingPage.paymentStep).toBeVisible();
+        await expect(shoppingPage.cardPaymentOption.locator('input')).toBeChecked();
+        await expect(shoppingPage.cardFields).toBeVisible();
+
+        // Act: Fill the card payment details.
+        await shoppingPage.fillCardPayment(cardPayment);
+
+        // Assert: Verify all card payment values.
+        await expect(shoppingPage.cardNumberInput).toHaveValue(cardPayment.cardNumber);
+        await expect(shoppingPage.cardExpiryInput).toHaveValue(cardPayment.expiry);
+        await expect(shoppingPage.cardCvvInput).toHaveValue(cardPayment.cvv);
+
+        // Act: Place the order.
+        await shoppingPage.placeOrder();
     });
 });
