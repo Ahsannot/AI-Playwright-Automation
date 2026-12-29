@@ -77,6 +77,16 @@ constructor(page) {
     this.upiIdInput = page.getByTestId('shop-upi-id');
     this.backToAddressButton = page.getByTestId('shop-back-address');
     this.placeOrderButton = page.getByTestId('shop-place-order');
+
+    // Order-confirmation locators in the Shopping checkout modal.
+    this.confirmationStep = page.getByTestId('shop-step-confirmation');
+    this.confirmationHeading = this.confirmationStep.getByRole('heading', {
+        name: 'Order Placed Successfully!',
+        level: 4,
+        exact: true,
+    });
+    this.orderId = page.getByTestId('shop-order-id');
+    this.continueShoppingButton = page.getByTestId('shop-continue-shopping');
 }
 
 
@@ -252,5 +262,26 @@ constructor(page) {
     async placeOrder() {
     await this.placeOrderButton.scrollIntoViewIfNeeded();
     await this.placeOrderButton.click();
+    await this.confirmationStep.waitFor({ state: 'visible' });
+    }
+
+    // Read the dynamically generated order ID from the confirmation step.
+    async getOrderId() {
+    await this.center(this.orderId);
+    const confirmationText = (await this.orderId.innerText()).trim();
+    const orderId = confirmationText.match(/ORD-[A-Z0-9]+/);
+
+    if (!orderId) {
+        throw new Error(`Invalid order confirmation text: ${confirmationText}`);
+    }
+
+    return orderId[0];
+    }
+
+    // Close the confirmation step and return to Shopping.
+    async continueShopping() {
+    await this.continueShoppingButton.scrollIntoViewIfNeeded();
+    await this.continueShoppingButton.click();
+    await this.confirmationStep.waitFor({ state: 'hidden' });
     }
 }

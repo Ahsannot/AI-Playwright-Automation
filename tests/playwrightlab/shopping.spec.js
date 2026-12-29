@@ -104,5 +104,18 @@ test.describe('Shopping', () => {
 
         // Act: Place the order.
         await shoppingPage.placeOrder();
+
+        // Assert: Verify the dynamic order confirmation.
+        await expect(shoppingPage.confirmationStep).toBeVisible();
+        await expect(shoppingPage.confirmationHeading).toBeVisible();
+
+        const orderId = await shoppingPage.getOrderId();
+        expect(orderId).toMatch(/^ORD-[A-Z0-9]+$/);
+
+        // Act: Return to Shopping.
+        await shoppingPage.continueShopping();
+
+        // Assert: Verify the confirmation modal is closed.
+        await expect(shoppingPage.confirmationStep).toBeHidden();
     });
 });
