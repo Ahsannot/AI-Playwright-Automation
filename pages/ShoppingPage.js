@@ -35,11 +35,8 @@ constructor(page) {
     // Get the Shopping cart item count badge in the Shopping cart header
     this.shoppingCartCount = this.shoppingCartContainer.getByTestId('shop-cart-count');
 
-    // Get all Shopping cart items in the Shopping cart list
-    this.shoppingCartItems = this.shoppingCartContainer.getByTestId('shop-cart-item');
-
-    // Get all Shopping cart items in the Shopping cart list
-    this.cartItemsCount = this.shoppingCartContainer.locator('.shop-cart-item-name');
+    // Get dynamically rendered Shopping cart items; each item has a cart-item-* test ID.
+    this.shoppingCartItems = this.shoppingCartContainer.getByTestId(/^cart-item-/);
     
     // Get the Checkout button in the Shopping cart list
     this.CheckoutButton = page.getByRole('button', {
@@ -134,15 +131,12 @@ constructor(page) {
     }
 
     // Get Shopping Cart Items; called by the Shopping Cart scenario.
-    async shoppingCartItems() {
-    await this.center(this.shoppingCartItems);
-    return (await this.shoppingCartItems.allTextContents()).map((name) => name.trim());
-    }
-
-    // Get Shopping Cart Items Count; called by the Shopping Cart scenario.
-    async getCartItemsCount() {
-    await this.center(this.cartItemsCount);
-    return (await this.cartItemsCount.allTextContents()).map((name) => name.trim());
+    async getShoppingCartItemNames() {
+    await this.center(this.shoppingCartItems.first());
+    return (await this.shoppingCartItems
+        .locator('.shop-cart-item-name')
+        .allTextContents())
+        .map((name) => name.trim());
     }
     
     // Click Checkout Button; called by the Shopping Cart scenario.

@@ -43,39 +43,24 @@ test.describe('Get Product Names', () => {
     // Arrange
     await page.goto(shoppingUrl);
 
-    // Act
-    // Scrolls and centers the coupon before checking it.
     const productNames = await shoppingPage.getProductNames();
     const selectedProduct = 'Seiko Presage Cocktail Time';
 
     // Assert
     await expect(productNames).toContain(selectedProduct);
-    await shoppingPage.addProductToCart(selectedProduct);
-    console.log('selectedProduct:' +selectedProduct+ 'Product added to cart successfully.');
-
-    });
-
-    test.describe('Shopping Cart', () => {
-    test('shows the shopping cart', async ({ shoppingPage, page }) => {
-    // Arrange
-    await page.goto(shoppingUrl);
 
     // Act
-    // Scrolls and centers the shopping cart before checking it.
-    await shoppingPage.shoppingCartVisibility();
-    const cartCount = await shoppingPage.getShoppingCartCount();
-    const cartItems = await shoppingPage.shoppingCartItems();
-    const cartItemNames = await shoppingPage.getCartItemsCount();
-    const totalAddedProduct = cartItemNames.length;
-    // Assert
+    await shoppingPage.addProductToCart(selectedProduct);
+
+    // Assert cart state after the UI update.
     await expect(shoppingPage.shoppingCartContainer).toBeVisible();
-    await expect(cartCount).toBe('1');
-    await expect(cartItems).toHaveLength(1);
-    await expect(totalAddedProduct).toBe(1);
-    console.log('Total products added to cart: ' + totalAddedProduct);
-    console.log('Cart item names: ' + cartItemNames.join(', '));
+    await expect(shoppingPage.shoppingCartCount).toHaveText('1');
+
+    const cartItemNames = await shoppingPage.getShoppingCartItemNames();
+    await expect(cartItemNames).toHaveLength(1);
+    await expect(cartItemNames).toContain(selectedProduct);
+
+    // Act
     await shoppingPage.clickCheckoutButton();
-    console.log('Clicked on Proceed to Checkout button successfully.');
-    });
     });
 });
