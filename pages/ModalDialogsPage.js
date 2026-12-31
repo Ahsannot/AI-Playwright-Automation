@@ -10,6 +10,8 @@ export class ModalDialogsPage extends BasePage {
 
     // --------------------Locators------------------------
 
+    // --------------------Modal Dialogs Section------------------------
+
     // Modal button to open the modal dialog.
     this.openModalButton = page.getByRole('button', {
         name: 'Open Modal',
@@ -34,6 +36,8 @@ export class ModalDialogsPage extends BasePage {
         name: 'Confirm',
         exact: true,
     });
+    
+    // --------------------Confirm Modal Dialog Section------------------------
 
     // Confirm modal button to open the modal dialog.
     this.confirmModalButton = page.getByRole('button', {
@@ -55,9 +59,36 @@ export class ModalDialogsPage extends BasePage {
         exact: true,
     });
 
+    // --------------------Prompt Modal Dialog Section ------------------------
+
+    // Confirm modal button to open the modal dialog.
+    this.promptModalButton = page.getByRole('button', {
+        name: 'Prompt Dialog',
+    });
+
+    // The dialog is a native role; scope it by its visible heading because it has no accessible-name attribute.
+    this.promptModalDialog = page.getByRole('dialog').filter({
+        has: page.getByRole('heading', {
+            name: 'Enter Your Name',
+            level: 3,
+            exact: true,
+        }),
+    });
+
+    this.promptModalTextarea = this.promptModalDialog.getByRole('textbox', {
+        name: 'Type your name...',
+        exact: true,
+    });
+
+     // Confirm control used to submit feedback from the sample modal.
+    this.promptModalConfirmButton = this.promptModalDialog.getByRole('button', {
+        name: 'Confirm',
+        exact: true,
+    });
     }
 
     // --------------------Actions------------------------
+
 
     // Shared helper called by form actions and tests before interacting with or inspecting elements.
     async center(locator) {
@@ -81,6 +112,7 @@ export class ModalDialogsPage extends BasePage {
     await locator.fill(value);
     }
 
+    // --------------------Modal Dialogs Actions------------------------
 
     // Click the button to open the modal dialog.
     async openModalDialog() {
@@ -111,8 +143,10 @@ export class ModalDialogsPage extends BasePage {
         await this.confirmButton.click();
     }
 
+    // --------------------Confirm Modal Dialog Actions------------------------
+
     // Click the button to open the modal dialog.
-    async confirmModalDialog() {
+    async confirmModalDialogButton() {
         await this.center(this.confirmModalButton);
         await this.confirmModalButton.click();
     }
@@ -127,5 +161,7 @@ export class ModalDialogsPage extends BasePage {
         await this.confirmModalConfirmButton.scrollIntoViewIfNeeded();
         await this.confirmModalConfirmButton.click();
     }
+
+    // --------------------Prompt Modal Dialog Actions------------------------
 
 }

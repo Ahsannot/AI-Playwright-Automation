@@ -31,7 +31,7 @@ test.describe('Modal Dialogs', () => {
         expect(isNotVisible).toBe(false);
 
         // Act: Navigate to the Modal Dialogs section and open the modal dialog.
-        await modalDialogsPage.confirmModalDialog();
+        await modalDialogsPage.confirmModalDialogButton();
 
         // Assert: Verify the modal dialog is visible.
         const isConfirmModalVisible = await modalDialogsPage.isConfirmModalDialogVisible();
