@@ -4,6 +4,8 @@ import { expect, test } from '../../fixtures/test-fixtures.js';
 const modalDialogsUrl = 'https://playwrightlab.github.io/index.html';
 
 test.describe('Modal Dialogs', () => {
+    test.setTimeout(60_000);
+
     test('completes the Modal Dialogs workflow', async ({ modalDialogsPage, page }) => {
         // Arrange: Open the practice page and prepare the Modal Dialogs feature.
         await page.goto(modalDialogsUrl);
@@ -72,5 +74,32 @@ test.describe('Modal Dialogs', () => {
         const isPromptModalNotVisible = await modalDialogsPage.isPromptModalDialogVisible();
         expect(isPromptModalNotVisible).toBe(false);
 
-    })
+        // ---------------------End of Dialogs section---------------------------------
+
+        // ---------------------Start of Alert Dialogs section---------------------------------
+
+        // Act and assert: Verify native window.alert() handling.
+        const alertResult = await modalDialogsPage.windowAlert();
+        expect(alertResult.type).toBe('alert');
+        expect(alertResult.message).not.toBe('');
+        console.log('Alert dialog message:', alertResult.message);
+
+        // Act and assert: Accept the native window.confirm() dialog.
+        const confirmResult = await modalDialogsPage.windowConfirm('accept');
+        expect(confirmResult.type).toBe('confirm');
+        expect(confirmResult.message).not.toBe('');
+        console.log('Confirm dialog message:', confirmResult.message);
+
+
+        // Act and assert: Accept the native window.prompt() dialog with test text.
+        const promptText = 'Test Prompt Input- Ahsan';
+        const promptResult = await modalDialogsPage.windowPrompt(promptText, 'accept');
+        expect(promptResult.type).toBe('prompt');
+        expect(promptResult.message).not.toBe('');
+        expect(promptResult.response).toBe(promptText);
+        console.log('Prompt dialog message:', promptResult.message);
+        console.log('Prompt dialog response:', promptResult.response);
+
+        // ---------------------End of Alert Dialogs section---------------------------------
+    });
 });

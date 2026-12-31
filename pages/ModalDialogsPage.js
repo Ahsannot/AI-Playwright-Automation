@@ -103,7 +103,7 @@ export class ModalDialogsPage extends BasePage {
         name: 'window.prompt()',
     });
 
-
+    }
     
     // --------------------Actions------------------------
 
@@ -213,4 +213,62 @@ export class ModalDialogsPage extends BasePage {
     }
 
     // --------------------End of Modal Dialogs Actions------------------------
+
+    // Click the window.alert() control and accept the native browser dialog.
+    async windowAlert() {
+        const dialogPromise = this.page.waitForEvent('dialog');
+        const resultPromise = dialogPromise.then(async (dialog) => {
+            const result = {
+                type: dialog.type(),
+                message: dialog.message(),
+            };
+            await dialog.accept();
+            return result;
+        });
+        await this.alertButton.click();
+        return await resultPromise;
+    }
+
+    // Click window.confirm(), then accept or dismiss the native browser dialog.
+    async windowConfirm(action = 'accept') {
+        const dialogPromise = this.page.waitForEvent('dialog');
+        const resultPromise = dialogPromise.then(async (dialog) => {
+            const result = {
+                type: dialog.type(),
+                message: dialog.message(),
+            };
+
+            if (action === 'dismiss') {
+                await dialog.dismiss();
+            } else {
+                await dialog.accept();
+            }
+
+            return result;
+        });
+        await this.confirmAlertButton.click();
+        return await resultPromise;
+    }
+
+    // Click window.prompt(), enter text when accepted, and handle the native dialog.
+    async windowPrompt(promptText = '', action = 'accept') {
+        const dialogPromise = this.page.waitForEvent('dialog');
+        const resultPromise = dialogPromise.then(async (dialog) => {
+            const result = {
+                type: dialog.type(),
+                message: dialog.message(),
+                response: action === 'dismiss' ? null : promptText,
+            };
+
+            if (action === 'dismiss') {
+                await dialog.dismiss();
+            } else {
+                await dialog.accept(promptText);
+            }
+
+            return result;
+        });
+        await this.promptAlertButton.click();
+        return await resultPromise;
+    }
 }
