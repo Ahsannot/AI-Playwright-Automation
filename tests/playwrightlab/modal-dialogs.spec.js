@@ -29,5 +29,19 @@ test.describe('Modal Dialogs', () => {
         // Assert: Confirm submission closes the modal dialog.
         const isNotVisible = await modalDialogsPage.isModalDialogVisible();
         expect(isNotVisible).toBe(false);
+
+        // Act: Navigate to the Modal Dialogs section and open the modal dialog.
+        await modalDialogsPage.confirmModalDialog();
+
+        // Assert: Verify the modal dialog is visible.
+        const isConfirmModalVisible = await modalDialogsPage.isConfirmModalDialogVisible();
+        expect(isConfirmModalVisible).toBe(true);
+
+        // Act: Submit the modal dialog form.
+        await modalDialogsPage.confirmModalForm();
+
+        // Assert: Confirm submission closes the modal dialog.
+        const isConfirmModalNotVisible = await modalDialogsPage.isConfirmModalDialogVisible();
+        expect(isConfirmModalNotVisible).toBe(false);
     })
 });

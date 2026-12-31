@@ -35,6 +35,25 @@ export class ModalDialogsPage extends BasePage {
         exact: true,
     });
 
+    // Confirm modal button to open the modal dialog.
+    this.confirmModalButton = page.getByRole('button', {
+        name: 'Confirm Dialog',
+    });
+
+    // The dialog is a native role; scope it by its visible heading because it has no accessible-name attribute.
+    this.confirmModalDialog = page.getByRole('dialog').filter({
+        has: page.getByRole('heading', {
+            name: 'Confirm Action',
+            level: 3,
+            exact: true,
+        }),
+    });
+
+     // Confirm control used to submit feedback from the sample modal.
+    this.confirmModalConfirmButton = this.confirmModalDialog.getByRole('button', {
+        name: 'Confirm',
+        exact: true,
+    });
 
     }
 
@@ -90,6 +109,23 @@ export class ModalDialogsPage extends BasePage {
     async submitModalForm() {
         await this.confirmButton.scrollIntoViewIfNeeded();
         await this.confirmButton.click();
+    }
+
+    // Click the button to open the modal dialog.
+    async confirmModalDialog() {
+        await this.center(this.confirmModalButton);
+        await this.confirmModalButton.click();
+    }
+    
+    // Check if the modal dialog is visible.
+    async isConfirmModalDialogVisible() {
+        return await this.confirmModalDialog.isVisible();
+    }
+
+    // Submit the sample modal feedback; called by modal-dialogs.spec.js.
+    async confirmModalForm() {
+        await this.confirmModalConfirmButton.scrollIntoViewIfNeeded();
+        await this.confirmModalConfirmButton.click();
     }
 
 }
