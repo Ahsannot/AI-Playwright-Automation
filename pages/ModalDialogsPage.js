@@ -10,6 +10,7 @@ export class ModalDialogsPage extends BasePage {
 
     // --------------------Locators------------------------
 
+    // --------------------Start of Dialogs Section------------------------
     // --------------------Modal Dialogs Section------------------------
 
     // Modal button to open the modal dialog.
@@ -85,8 +86,25 @@ export class ModalDialogsPage extends BasePage {
         name: 'Confirm',
         exact: true,
     });
-    }
+     // --------------------End of Dialogs Section------------------------
+    
+     // JS Alert button to open the alert.
+    this.alertButton = page.getByRole('button', {
+        name: 'window.alert()',
+    });
+    
+     // JS Confirm Alert button to open the alert.
+    this.confirmAlertButton = page.getByRole('button', {
+        name: 'window.confirm()',
+    });
 
+    // JS Prompt Alert button to open the alert.
+    this.promptAlertButton = page.getByRole('button', {
+        name: 'window.prompt()',
+    });
+
+
+    
     // --------------------Actions------------------------
 
 
@@ -112,6 +130,7 @@ export class ModalDialogsPage extends BasePage {
     await locator.fill(value);
     }
 
+    // ---------------------Start of Modal Dialogs Actions------------------------
     // --------------------Modal Dialogs Actions------------------------
 
     // Click the button to open the modal dialog.
@@ -192,4 +211,6 @@ export class ModalDialogsPage extends BasePage {
         await this.promptModalConfirmButton.scrollIntoViewIfNeeded();
         await this.promptModalConfirmButton.click();
     }
+
+    // --------------------End of Modal Dialogs Actions------------------------
 }
