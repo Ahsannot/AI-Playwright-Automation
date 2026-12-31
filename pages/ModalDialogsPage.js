@@ -164,4 +164,32 @@ export class ModalDialogsPage extends BasePage {
 
     // --------------------Prompt Modal Dialog Actions------------------------
 
+    // Click the button to open the modal dialog.
+    async promptModalDialogButton() {
+        await this.center(this.promptModalButton);
+        await this.promptModalButton.click();
+    }
+    
+    // Check if the modal dialog is visible.
+    async isPromptModalDialogVisible() {
+        return await this.promptModalDialog.isVisible();
+    }
+
+    // Fill the prompt modal dialog textarea with the provided value.
+    async fillPromptModalTextarea(value) {
+        await this.center(this.promptModalTextarea);
+        await this.promptModalTextarea.fill(value);
+    }
+
+    // Get the value of the prompt modal dialog textarea.
+    async getPromptModalTextareaValue() {
+        await this.center(this.promptModalTextarea);
+        return await this.promptModalTextarea.inputValue();
+    }
+
+    // Submit the sample modal feedback; called by modal-dialogs.spec.js.
+    async promptModalForm() {
+        await this.promptModalConfirmButton.scrollIntoViewIfNeeded();
+        await this.promptModalConfirmButton.click();
+    }
 }
