@@ -3,6 +3,7 @@ import { BasePage } from '../pages/BasePage.js';
 import { DataTablesPage } from '../pages/DataTablesPage.js';
 import { RegistrationFormPage } from '../pages/RegistrationFormPage.js';
 import { ShoppingPage } from '../pages/ShoppingPage.js';
+import { ModalDialogsPage } from '../pages/ModalDialogsPage.js';
 
 // Extend Playwright's built-in fixtures with Page Objects for tests to request by name.
 export const test = base.extend({
@@ -21,6 +22,10 @@ export const test = base.extend({
   // Used by tests/playwrightlab/shopping.spec.js; depends on Playwright's built-in page.
   shoppingPage: async ({ page }, use) => {
     await use(new ShoppingPage(page));
+  },
+  // Used by tests/playwrightlab/modal-dialogs.spec.js; depends on Playwright's built-in page.
+  modalDialogsPage: async ({ page }, use) => {
+    await use(new ModalDialogsPage(page));
   },
 });
 
